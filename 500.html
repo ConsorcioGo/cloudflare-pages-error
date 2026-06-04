@@ -153,6 +153,25 @@
         letter-spacing: -0.01em;
       }
 
+      .cloudflare-required-box {
+        width: min(100%, 760px);
+        margin: 20px auto 0;
+        color: rgba(255, 255, 255, 0.36);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .cloudflare-required-box * {
+        color: rgba(255, 255, 255, 0.36) !important;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+        font-size: 11px !important;
+      }
+
+      .cloudflare-required-box a {
+        color: rgba(255, 255, 255, 0.55) !important;
+      }
+
       .time-row {
         width: fit-content;
         margin: 28px auto 0;
@@ -418,6 +437,12 @@
             <div class="time-row">
               Horário da tentativa:
               <span id="current-datetime">carregando...</span>
+            </div>
+            <div
+              class="cloudflare-required-box"
+              aria-label="Informações técnicas da Cloudflare"
+            >
+              ::CLOUDFLARE_ERROR_500S_BOX::
             </div>
 
             <div class="actions">
