@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Muitas tentativas | ConsórcioGo</title>
+  <link rel="shortcut icon" href="https://storage.googleapis.com/dashboard-and-plataform/logo_goconsorcio_icon.svg" type="image/x-icon">
+
+  <style>
+    :root {
+      --canvas: #000000;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.62);
+      --soft: rgba(255, 255, 255, 0.42);
+      --subtle: rgba(255, 255, 255, 0.26);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --green: #10af0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--canvas);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, Helvetica, Arial, sans-serif;
+      font-feature-settings: "ss03";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 32px;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: "100%";
+    }
+
+    .brand img {
+      width: auto;
+      height: 28px;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .main {
+      flex: 1;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 64px 0;
+    }
+
+    .content {
+      width: min(100%, 980px);
+      display: grid;
+      gap: 56px;
+    }
+
+    .hero {
+      width: min(100%, 800px);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(48px, 8vw, 72px);
+      font-weight: 330;
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .description {
+      max-width: 630px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 18px);
+      font-weight: 420;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+    }
+
+    .time-row {
+      width: fit-content;
+      margin: 28px auto 0;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .actions {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button-primary {
+      border: 1px solid #ffffff;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.46);
+    }
+
+    .guide {
+      width: 100%;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .guide-title {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 330;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .guide-description {
+      max-width: 360px;
+      margin: 14px 0 0;
+      color: var(--soft);
+      font-size: 14px;
+      font-weight: 420;
+      line-height: 1.55;
+    }
+
+    .steps {
+      display: grid;
+      gap: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .step h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .step p {
+      margin: 5px 0 0;
+      color: var(--soft);
+      font-size: 14px;
+      font-weight: 420;
+      line-height: 1.55;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--subtle);
+      font-size: 12px;
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: rgba(255, 255, 255, 0.68);
+      font-weight: 500;
+    }
+
+    .footer-diagnostics {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .footer-diagnostics strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-separator {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        padding: 24px;
+      }
+
+      .header {
+        align-items: flex-start;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .main {
+        padding: 54px 0;
+        place-items: start;
+      }
+
+      .content {
+        gap: 44px;
+      }
+
+      .hero {
+        text-align: left;
+        margin: 0;
+      }
+
+      .description {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .time-row {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .guide {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .guide-description {
+        max-width: none;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="https://consorciogo.com" aria-label="ConsórcioGo">
+        <img src="https://storage.googleapis.com/dashboard-and-plataform/logo_goconsorcio_icon_black.png" alt="">
+      </a>
+    </header>
+
+    <main class="main">
+      <section class="content" role="status" aria-live="polite">
+        <div class="hero">
+          <h1>Muitas tentativas em pouco tempo.</h1>
+
+          <p class="description">
+            Para proteger sua conta e manter a plataforma estável, limitamos temporariamente novas solicitações deste acesso. Aguarde alguns instantes antes de tentar novamente.
+          </p>
+
+          <div class="time-row">
+            Horário da tentativa: <span id="current-datetime">carregando...</span>
+          </div>
+
+          <div class="actions">
+            <button class="button button-primary" type="button" onclick="window.location.reload()">
+              Tentar novamente
+            </button>
+
+            <button class="button button-secondary" type="button" id="support-button" aria-expanded="false">
+              Falar com suporte
+            </button>
+          </div>
+        </div>
+
+        <section class="guide" aria-labelledby="guide-title">
+          <div>
+            <h2 class="guide-title" id="guide-title">O que fazer agora?</h2>
+            <p class="guide-description">
+              Esse bloqueio costuma ser temporário. O mais importante é evitar novas tentativas repetidas por alguns minutos.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h2>Aguarde um curto período</h2>
+                <p>
+                  Evite atualizar a página muitas vezes seguidas. Isso pode prolongar o bloqueio temporário.
+                </p>
+              </div>
+            </article>
+
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h2>Tente novamente com calma</h2>
+                <p>
+                  Após alguns instantes, clique em “Tentar novamente”. Se o acesso liberar, continue usando normalmente.
+                </p>
+              </div>
+            </article>
+
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h2>Se precisar, chame o suporte</h2>
+                <p>
+                  Use o botão “Falar com suporte” ou o balão no canto da tela. Envie o Ray ID exibido no rodapé para facilitar a análise.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Status: <strong>429 Too Many Requests</strong></span>
+
+      <span class="footer-diagnostics">
+        Ray ID: <strong id="ray-id">::RAY_ID::</strong>
+        <span class="footer-separator">·</span>
+        IP: <strong id="client-ip">::CLIENT_IP::</strong>
+      </span>
+
+      <span>ConsórcioGo · Suporte disponível pelo chat</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var CHATWOOT_BASE_URL = "https://chat.consorciogo.com";
+      var CHATWOOT_WEBSITE_TOKEN = "aZyfqkyzmHGeh1FZfa32qDSe";
+      var supportButton = document.getElementById("support-button");
+      var dateTimeElement = document.getElementById("current-datetime");
+
+      var chatwootReady = false;
+      var shouldOpenChat = false;
+
+      window.chatwootSettings = {
+        locale: "pt_BR",
+        position: "right",
+        type: "standard",
+        hideMessageBubble: false
+      };
+
+      function updateDateTime() {
+        if (!dateTimeElement) return;
+
+        try {
+          var formatter = new Intl.DateTimeFormat("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+
+          dateTimeElement.textContent = formatter.format(new Date());
+        } catch (error) {
+          dateTimeElement.textContent = new Date().toLocaleString("pt-BR");
+        }
+      }
+
+      function setChatwootAttributes() {
+        try {
+          if (!window.$chatwoot) return;
+
+          var rayIdElement = document.getElementById("ray-id");
+          var clientIpElement = document.getElementById("client-ip");
+
+          window.$chatwoot.setCustomAttributes({
+            source: "cloudflare_error_page",
+            error_type: "429",
+            error_name: "rate_limited",
+            tenant: "consorciogo",
+            error_seen_at: new Date().toISOString(),
+            cloudflare_ray_id: rayIdElement ? rayIdElement.textContent : null,
+            client_ip: clientIpElement ? clientIpElement.textContent : null
+          });
+        } catch (error) {}
+      }
+
+      function openChat() {
+        shouldOpenChat = true;
+
+        if (!chatwootReady || !window.$chatwoot) return;
+
+        setChatwootAttributes();
+
+        try {
+          window.$chatwoot.toggle("open");
+
+          if (supportButton) {
+            supportButton.setAttribute("aria-expanded", "true");
+          }
+        } catch (error) {}
+      }
+
+      function loadChatwoot() {
+        if (document.getElementById("chatwoot-sdk")) return;
+
+        window.addEventListener("chatwoot:ready", function () {
+          chatwootReady = true;
+
+          setChatwootAttributes();
+
+          if (shouldOpenChat) {
+            openChat();
+          }
+        });
+
+        var script = document.createElement("script");
+        script.id = "chatwoot-sdk";
+        script.src = CHATWOOT_BASE_URL + "/packs/js/sdk.js";
+        script.async = true;
+        script.defer = true;
+
+        script.onload = function () {
+          window.chatwootSDK.run({
+            websiteToken: CHATWOOT_WEBSITE_TOKEN,
+            baseUrl: CHATWOOT_BASE_URL
+          });
+        };
+
+        document.body.appendChild(script);
+      }
+
+      updateDateTime();
+      window.setInterval(updateDateTime, 30000);
+
+      if (supportButton) {
+        supportButton.addEventListener("click", openChat);
+      }
+
+      loadChatwoot();
+    })();
+  </script>
+
+  <noscript>
+    <div style="position:fixed;left:24px;right:24px;bottom:24px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;font-size:14px;text-align:center;">
+      Ative o JavaScript para falar com o suporte pelo chat.
+    </div>
+  </noscript>
+</body>
+</html>
